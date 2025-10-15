@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@keyframes gradientBG{
+   0% {background-position: 0% 50%}
+   50% {background-position: 100% 50%}
+   100% {background-position: 0% 50%}
+}
+
+.animate-gradientBG {
+    background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+#timer-card{
+    @apply bg-white/10 rounded-xl p-10 mt-30 text-center  backdrop-filter-[10px]  border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2)]
+}
+
+button{
+@apply px-4 py-2  rounded-full border 
+}
+
+.btn{
+    @apply flex items-center justify-center 
+}
+
+
+#focus-btn{
+    @apply bg-white  border border-2 border-green-700 text-green-700
+}
+
+#focus-btn.active{
+    @apply bg-green-600 border-none text-white shadow-lg
+}
+
+#break-btn{
+    @apply bg-white border border-2 text-blue-700 
+}
+
+#break-btn.active{
+    @apply bg-blue-600 text-white border-none shadow-2xl;
+}
+
