@@ -25,7 +25,7 @@ button{
 
 
 #focus-btn{
-    @apply bg-white  border border-2 border-green-700 text-green-700
+    @apply bg-white  border border-green-700 text-green-700
 }
 
 #focus-btn.active{
@@ -33,10 +33,18 @@ button{
 }
 
 #break-btn{
-    @apply bg-white border border-2 text-blue-700 
+    @apply bg-white border text-blue-700 
 }
 
 #break-btn.active{
     @apply bg-blue-600 text-white border-none shadow-2xl;
 }
 
+
+#rest-btn{
+    @apply bg-white border border border-red-700 border-2 text-red-700 
+}
+
+#rest-btn.active{
+    @apply bg-red-600 text-white border-none shadow-2xl
+}

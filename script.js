@@ -1,10 +1,12 @@
 
-const totalFocus = 0.2 * 60 ;
+const totalFocus = 0.4 * 60 ;
 const totalBreak = 0.1 * 60 ;
+const totalRest = 0.2 * 60 ;
 let time = totalFocus ;
 let mode = "focus" ; 
 let timerId = null ;
 let isRunning = false;
+let focusCount = 0 ;
 
 
 const timerEl = document.getElementById("timer");
@@ -15,6 +17,8 @@ const resetIcon = resetBtn.querySelector("i")
 const focusBtn = document.getElementById("focus-btn");
 const breakBtn = document.getElementById("break-btn");
 const timerCard = document.getElementById("timer-card");
+const restBtn = document.getElementById("rest-btn");
+
 
 const focusAlarm = new Audio("./assets/sound/focus-alarm.mp3");
 const breakAlarm = new Audio("./assets/sound/break-alarm.mp3");
@@ -44,24 +48,32 @@ document.getElementById("msg-close").addEventListener("click", () => {
 
 
 
-
 if (mode === "focus") {
   focusBtn.classList.add("active");
   breakBtn.classList.remove("active");
+  restBtn.classList.remove("active");
 
-} else {
-  breakBtn.classList.add("active");
+} else if (mode === "break") {
   focusBtn.classList.remove("active");
-  
+  restBtn.classList.remove("active");
+  breakBtn.classList.add("active");
+} else{
+   focusBtn.classList.remove("active");
+   breakBtn.classList.remove("active");
+   restBtn.classList.add("active");
 }
 
+
+
 function updateRingColor() {
-  timerEl.classList.remove("ring-green-600", "ring-blue-600","shadow-green-500", "shadow-blue-500" );
+  timerEl.classList.remove("ring-green-600", "ring-blue-600", "ring-red-600", "shadow-green-500", "shadow-blue-500", "shadow-red-500" );
   timerEl.classList.add( "ring-8", "ring-offset-4" );
    if (mode === "focus") {
     timerEl.classList.add("ring-8", "ring-offset-4", "ring-green-600", "shadow-xl", "shadow-green-500");
-  } else {
+  } else if (mode === "break") {
     timerEl.classList.add("ring-8", "ring-offset-4", "ring-blue-600", "shadow-xl", "shadow-blue-500");
+  } else {
+    timerEl.classList.add("ring-8", "ring-offset-4", "ring-red-600", "shadow-xl", "shadow-red-500")
   }
   
 }
@@ -79,19 +91,32 @@ function startTime(){
                 isRunning = false;
 
                 if(mode === "focus"){
+                  focusCount ++ ;
+                  console.log("focus count:" , focusCount )
+                  if (focusCount === 4){
+                    mode = "rest" ;
+                    time = totalRest ;
+                    restBtn.classList.add("active");
+                    focusBtn.classList.remove("active");
+                    breakBtn.classList.remove("active");
+                    showMessage("its rest time ");
+                    focusCount = 0
+                  }else{
                     mode = "break" ; 
                     time = totalBreak ;
                     breakBtn.classList.add("active");
                     focusBtn.classList.remove("active");
                     breakAlarm.play();
-                    showMessage("its rest time ");
-                }else{
+                    showMessage("its break time ");
+                  }
+                }else {
                     mode = "focus" ;
                     time = totalFocus ;
                     focusBtn.classList.add("active");
                     breakBtn.classList.remove("active");
+                    restBtn.classList.remove("active");
                     focusAlarm.play();
-                    showMessage("its focus time")
+                    showMessage("its focus time");
                 }
                 updateDisplay();
                 updateRingColor();
@@ -129,6 +154,7 @@ focusBtn.addEventListener("click",()=>{
     mode = "focus" ;
     focusBtn.classList.add("active");
     breakBtn.classList.remove("active");
+    restBtn.classList.remove("active")
     clearInterval(timerId);
     isRunning= false;
     time = totalFocus ;
@@ -140,6 +166,8 @@ focusBtn.addEventListener("click",()=>{
 breakBtn.addEventListener("click",()=>{
     mode= 'break' ;
     focusBtn.classList.remove("active")
+    restBtn.classList.remove("active")
+
     breakBtn.classList.add("active");
     clearInterval(timerId);
     isRunning= false;
@@ -149,6 +177,18 @@ breakBtn.addEventListener("click",()=>{
     updateRingColor();
 })
 
+restBtn.addEventListener("click",()=>{
+    mode = "rest" ;
+    restBtn.classList.add("active")
+    focusBtn.classList.remove("active");
+    breakBtn.classList.remove("active");
+    clearInterval(timerId);
+    isRunning= false;
+    time = totalFocus ;
+    startIcon.classList.replace("fa-pause", "fa-play");
+    updateDisplay();
+    updateRingColor();
+});
 
 // save in localStorage
 
