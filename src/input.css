@@ -12,11 +12,11 @@
 }
 
 #timer-card{
-    @apply bg-white/10 rounded-xl p-10 mt-30 text-center  backdrop-filter-[10px]  border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2)]
+    @apply bg-white/10 rounded-xl p-10 mt-10 text-center  backdrop-filter-[10px]  border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.2)]
 }
 
-button{
-@apply px-4 py-2  rounded-full border 
+#timer-card button {
+@apply px-2 py-1   py-1
 }
 
 .btn{
@@ -25,15 +25,15 @@ button{
 
 
 #focus-btn{
-    @apply bg-white  border border-green-700 text-green-700
+    @apply bg-white  border-2 border-green-600 text-green-600 rounded-full
 }
 
 #focus-btn.active{
-    @apply bg-green-600 border-none text-white shadow-lg
+    @apply bg-green-600 border-none text-white shadow-lg outline-none
 }
 
 #break-btn{
-    @apply bg-white border text-blue-700 
+    @apply bg-white border-2 text-blue-600  border-blue-600 rounded-full
 }
 
 #break-btn.active{
@@ -42,9 +42,26 @@ button{
 
 
 #rest-btn{
-    @apply bg-white border border border-red-700 border-2 text-red-700 
+    @apply bg-white border-2 border-red-600  text-red-600 rounded-full py-1
 }
 
 #rest-btn.active{
     @apply bg-red-600 text-white border-none shadow-2xl
+}
+ 
+
+.set-time-btn i{
+    @apply text-white bg-black  rounded-sm 
+}
+
+#focus-value:focus{
+    @apply border-0  outline-none
+}
+
+.inc , .dec{
+    @apply flex justify-center rounded-full items-center  cursor-pointer
+}
+
+#info, #setting {
+    @apply  outline-none bg-white/70 rounded-lg cursor-pointer
 }
